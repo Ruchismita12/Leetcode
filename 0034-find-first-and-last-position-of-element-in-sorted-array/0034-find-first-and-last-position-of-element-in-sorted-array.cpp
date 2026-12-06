@@ -1,51 +1,53 @@
 class Solution {
 public:
-    vector<int> searchRange(vector<int>& nums, int target) {
-        int n=nums.size();
-        int low=0;
-        int high=n-1;
-        vector<int> ans={-1,-1};
-        //int mid=low+(high-low)/2;
-        //finding the left occurance or first position in sorted array
+    int findLowerBound(vector<int>& nums,int target,int n)
+    {
+        int low=0,high=n-1;
+        int ans=n;
         while(low<=high)
         {
-            int mid=low+(high-low)/2;
-            if(nums[mid]==target)
+            int mid=low + (high-low)/2;
+
+            if(nums[mid]>=target)
             {
-                ans[0]=mid;
+                ans=mid;
                 high=mid-1;
             }
-            else if(nums[mid]>target)
-            {
-                high=mid-1;
-            }
-            else 
-            {
-                low=mid+1;
-            }
-        }
-        
-        low=0;
-        high=n-1;
-        //finding the right occurance or last position in sorted array
-        while(low<=high)
-        {
-            int mid=low+(high-low)/2;
-            if(nums[mid]==target)
-            {
-                ans[1]=mid;
-                low=mid+1;
-            }
-            else if(nums[mid]>target)
-            {
-                high=mid-1;
-            }
-            else 
+            else
             {
                 low=mid+1;
             }
         }
         return ans;
+    }
+    int findUpperBound(vector<int>& nums,int target,int n)
+    {
+        int low=0,high=n-1;
+        int ans=n;
+        while(low<=high)
+        {
+            int mid=low + (high-low)/2;
+
+            if(nums[mid]>target)
+            {
+                ans=mid;
+                high=mid-1;
+            }
+            else
+            {
+                low=mid+1;
+            }
+        }
+        return ans;
+        
+    }
+    vector<int> searchRange(vector<int>& nums, int target) {
+        int n=nums.size();
+        int lb=findLowerBound(nums,target,n);
+        if(lb == n || nums[lb]!=target) return {-1,-1};
+        int ub=findUpperBound(nums,target,n);
+
+        return {lb,ub-1};
         
     }
 };
