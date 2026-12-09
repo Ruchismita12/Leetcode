@@ -7,13 +7,13 @@ public:
         while(low<=high)
         {
             int mid=low + (high-low)/2;
-            //Find min in left side 
+            //Find min in left side , then erase the left part
             if(nums[low]<=nums[mid])
             {
                 mini=min(mini,nums[low]);
                 low=mid+1;
             }
-            else
+            else //find min in right part , then erase the right part
             {
                 mini=min(mini,nums[mid]);
                 high=mid-1;
